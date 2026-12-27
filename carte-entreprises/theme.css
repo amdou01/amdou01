@@ -1,0 +1,24 @@
+/* Valeurs locales des variables que le moteur « Dashboard » fournit dans Claude. */
+:root {
+  color-scheme: light dark;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px;
+  --cds-pad-lg: 16px; --cds-radius: 8px;
+  --cds-font-size-caption: 12px; --cds-font-size-body: 14px;
+  --cds-font-size-heading: 16px; --cds-font-size-title: 24px; --cds-font-weight-medium: 600;
+  --color-bg: light-dark(#f5f6f8, #14181f);
+  --color-panel: light-dark(#fff, #1d232c);
+  --color-fg: light-dark(#17202b, #edf0f4);
+  --color-fg-muted: light-dark(#5b6472, #a5afbd);
+  --color-border-line: light-dark(#dde1e7, #343d4a);
+  --color-bad: light-dark(#b3261e, #ff8a80);
+  --cds-text-secondary: var(--color-fg-muted);
+  --cds-surface-popover: var(--color-panel);
+  --cds-border: var(--color-border-line);
+  --cds-shadow-popover: 0 4px 12px rgb(0 0 0 / .2);
+  --cds-chart-axis: light-dark(#8b94a1, #77818f);
+}
+body { margin: 0; padding: 16px; background: var(--color-bg); color: var(--color-fg); }
+#dash-root { max-width: 1200px; margin: 0 auto; }
+#dash-root .lm .grid2 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.dash-select { font: inherit; padding: 6px 8px; max-width: 100%; border: 1px solid var(--color-border-line); border-radius: 8px; background: var(--color-bg); color: var(--color-fg); }
+@media (prefers-color-scheme: dark) { #dash-root .lm { --lm-accent: #5aa9d6; --lm-navy: #9dc3e0; --lm-green: #35b57c; } }

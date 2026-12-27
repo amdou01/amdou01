@@ -1,0 +1,9 @@
+id,indicateur,valeur,unite,periode,source
+mobile_parc,Lignes mobiles actives,23930000,lignes,Fin décembre 2025,ARTP
+mobile_penet,Taux de pénétration mobile,128.69,%,Fin décembre 2025,ARTP
+mobile_var_t4,Variation nette du parc au 4e trimestre,-339828,lignes,T4 2025,ARTP
+prepaye,Part du prépayé,98.3,%,2025,ARTP
+voix,Trafic voix mobile sortant,10.40,milliards de minutes,T4 2025,ARTP
+foyers_internet,Foyers abonnés à internet à domicile,19.4,%,2024,ANSD (enquête TIC)
+foyers_dakar,Foyers de Dakar abonnés à internet,43.8,%,2024,ANSD (enquête TIC)
+foyers_rural,Foyers ruraux abonnés à internet,3.0,%,2024,ANSD (enquête TIC)

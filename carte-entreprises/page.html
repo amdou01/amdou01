@@ -1,0 +1,378 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.lm{font-family:Arial,Helvetica,sans-serif;--lm-navy:#0B2545;--lm-accent:#1E6091;--lm-yellow:#F4B41A;--lm-green:#0F8754;--lm-gray:#6B7280;display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.lm h1{font-family:Arial,Helvetica,sans-serif;font-size:var(--cds-font-size-title);margin:0;color:var(--color-fg)}
+.lm h2{font-size:var(--cds-font-size-heading);margin:0 0 var(--cds-gap-sm);font-weight:var(--cds-font-weight-medium)}
+.lm .take{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-body)}
+.lm .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.lm .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.lm .tile .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lm .tile .val{font-size:var(--cds-font-size-title);font-weight:700;color:var(--lm-accent);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0}
+.lm .tile .per{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lm .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
+.lm .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--cds-gap-sm)}
+.lm .chart{position:relative;min-height:220px}
+.lm .map{position:relative;min-height:320px}
+.lm .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.lm .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
+.lm svg text{font-family:Arial,Helvetica,sans-serif}
+.lm .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.lm .tw{overflow-x:auto}
+.lm table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.lm th,.lm td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right}
+.lm th:first-child,.lm td:first-child{text-align:left}
+.lm th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption)}
+.lm ul.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.lm ul.facts li{display:flex;justify-content:space-between;gap:var(--cds-gap-md);border-bottom:1px solid var(--color-border-line);padding-bottom:6px}
+.lm ul.facts .v{font-weight:700;color:var(--lm-accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lm ul.facts .s{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lm .ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.lm .ctrls label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lm .checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:var(--cds-gap-sm);font-size:var(--cds-font-size-body)}
+.lm .checks label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.lm .lab2{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lm .btns{display:flex;gap:6px}
+.lm .lmb{font:inherit;font-size:var(--cds-font-size-caption);padding:4px 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.lm .lmb:focus-visible{outline:2px solid var(--lm-accent);outline-offset:2px}
+.lm a{color:var(--lm-accent)}
+.lm .err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+</style>
+
+<div class="lm">
+<header id="titre">
+  <h1>Carte des entreprises du Sénégal</h1>
+  <p class="take" data-read lang="fr"><b data-draw="leader" data-source="regions" data-field="region" data-row="0">—</b> concentre <b data-draw="leader-ninea" data-source="regions" data-field="part_ninea_2025" data-row="0">—</b> % des nouvelles immatriculations NINEA de 2025, contre <b data-draw="leader-rge" data-source="regions_calc" data-field="part_rge2016" data-row="0">—</b> % des unités économiques recensées en 2016 : la création formelle se concentre encore plus sur la capitale.</p>
+</header>
+
+<section class="tiles" id="indicateurs">
+  <div class="card tile" id="tile-rge" data-embeddable><div class="lab">Unités économiques recensées</div><div class="val" data-draw="kpi" data-k="rge_2016" data-source="kpi" data-field="valeur" data-where="id=rge_2016">—</div><div class="per">ANSD · RGE 2016</div></div>
+  <div class="card tile" id="tile-ninea" data-embeddable><div class="lab">Nouvelles immatriculations NINEA</div><div class="val" data-draw="kpi" data-k="ninea_2025" data-source="kpi" data-field="valeur" data-where="id=ninea_2025">—</div><div class="per">ANSD · année 2025</div></div>
+  <div class="card tile" id="tile-t3" data-embeddable><div class="lab">Nouvelles immatriculations NINEA</div><div class="val" data-draw="kpi" data-k="ninea_t3_2026" data-source="kpi" data-field="valeur" data-where="id=ninea_t3_2026">—</div><div class="per">ANSD · 3e trimestre 2026</div></div>
+  <div class="card tile" id="tile-der" data-embeddable><div class="lab">Financements DER/FJ (milliards FCFA)</div><div class="val" data-draw="kpi" data-k="der_montant" data-source="kpi" data-field="valeur" data-where="id=der_montant">—</div><div class="per">Sur deux ans, déclaré en juillet 2026</div></div>
+</section>
+
+<section class="card" id="filtres">
+  <h2>Filtres et réglages des graphiques</h2>
+  <div class="ctrls">
+    <label>Tri<select class="dash-select lmc" id="tri" aria-label="Tri des barres"><option value="desc">Du plus grand au plus petit</option><option value="asc">Du plus petit au plus grand</option><option value="alpha">Ordre alphabétique</option></select></label>
+    <label>Régions affichées<select class="dash-select lmc" id="topn" aria-label="Nombre de régions"><option value="14">Toutes</option><option value="10">10 premières</option><option value="5">5 premières</option><option value="3">3 premières</option></select></label>
+    <label>Forme des histogrammes<select class="dash-select lmc" id="orient" aria-label="Forme des histogrammes"><option value="h">Barres horizontales</option><option value="v">Colonnes verticales</option></select></label>
+    <label>Couleur<select class="dash-select lmc" id="couleur" aria-label="Couleur des histogrammes"><option value="">Par défaut</option><option value="var(--lm-accent)">Bleu</option><option value="var(--lm-navy)">Bleu nuit</option><option value="var(--lm-green)">Vert</option><option value="var(--lm-yellow)">Jaune</option></select></label>
+    <label>Part minimale (secteurs et formes)<select class="dash-select lmc" id="seuil" aria-label="Part minimale"><option value="0">Toutes</option><option value="2">2 % et plus</option><option value="5">5 % et plus</option></select></label>
+  </div>
+  <div class="head" style="margin-top:var(--cds-gap-md)">
+    <span class="lab2">Régions incluses</span>
+    <span class="btns"><button type="button" class="lmb" data-act="all">Toutes</button><button type="button" class="lmb" data-act="nodakar">Hors Dakar</button><button type="button" class="lmb" data-act="none">Aucune</button></span>
+  </div>
+  <div class="checks" data-draw="region-checks" data-source="regions"></div>
+</section>
+
+<section class="card" id="carte" data-embeddable>
+  <div class="head">
+    <h2>Répartition par région</h2>
+    <select class="dash-select" id="indic" aria-label="Indicateur affiché">
+      <option value="ninea">Nouvelles immatriculations NINEA 2025 (estimation)</option>
+      <option value="rge">Unités économiques recensées (RGE 2016)</option>
+    </select>
+  </div>
+  <div class="map" data-draw="map" data-source="regions regions_calc fond_carte"></div>
+  <p class="note">Chaque cercle est placé sur le chef-lieu de la région, sa surface est proportionnelle à l'indicateur choisi. Les effectifs NINEA 2025 par région sont estimés à partir des parts publiées par l'ANSD appliquées au total national.</p>
+</section>
+
+<section class="grid2">
+  <div class="card" id="classement" data-embeddable>
+    <h2>Classement des régions</h2>
+    <div class="chart" data-draw="bars" data-source="regions regions_calc"></div>
+  </div>
+  <div class="card" id="tableau" data-embeddable>
+    <h2>Détail par région</h2>
+    <div class="tw">
+      <table data-source="regions" data-row-key="region">
+        <thead><tr><th data-field="region">Région</th><th data-field="ue_rge2016">Unités 2016</th><th data-source="regions_calc" data-field="part_rge2016">% 2016</th><th data-field="part_ninea_2025">% NINEA 2025</th><th data-source="regions_calc" data-field="ninea_2025_estime">NINEA 2025 (est.)</th></tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="grid2">
+  <div class="card" id="secteurs-card" data-embeddable>
+    <h2>Secteurs des nouvelles immatriculations 2025 (%)</h2>
+    <div class="chart" data-draw="secteurs" data-source="secteurs"></div>
+  </div>
+  <div class="card" id="formes-card" data-embeddable>
+    <h2>Formes juridiques des nouvelles immatriculations 2025 (%)</h2>
+    <div class="chart" data-draw="formes" data-source="formes"></div>
+  </div>
+</section>
+
+<section class="card" id="financement" data-embeddable>
+  <h2>Appui et financement : DER/FJ et ADEPME</h2>
+  <ul class="facts" data-draw="facts" data-source="kpi"></ul>
+  <p class="note">La DER/FJ et l'ADEPME ne publient pas encore de série complète par région : seuls Thiès et Kaolack ont un cumul régional public. Ces chiffres sont nationaux sauf mention.</p>
+</section>
+
+<section class="card" id="telecoms" data-embeddable>
+  <h2>Télécoms et numérique (ARTP)</h2>
+  <div class="tiles">
+    <div class="tile"><div class="lab">Lignes mobiles actives</div><div class="val" data-draw="artp" data-k="mobile_parc" data-source="artp" data-field="valeur" data-where="id=mobile_parc">—</div><div class="per">ARTP · fin décembre 2025</div></div>
+    <div class="tile"><div class="lab">Taux de pénétration mobile (%)</div><div class="val" data-draw="artp" data-k="mobile_penet" data-source="artp" data-field="valeur" data-where="id=mobile_penet">—</div><div class="per">ARTP · fin décembre 2025</div></div>
+    <div class="tile"><div class="lab">Foyers abonnés à internet (%)</div><div class="val" data-draw="artp" data-k="foyers_internet" data-source="artp" data-field="valeur" data-where="id=foyers_internet">—</div><div class="per">ANSD · enquête TIC 2024</div></div>
+    <div class="tile"><div class="lab">Foyers ruraux abonnés (%)</div><div class="val" data-draw="artp" data-k="foyers_rural" data-source="artp" data-field="valeur" data-where="id=foyers_rural">—</div><div class="per">Contre <span data-draw="artp" data-k="foyers_dakar" data-source="artp" data-field="valeur" data-where="id=foyers_dakar">—</span> % à Dakar · 2024</div></div>
+  </div>
+  <h2 style="margin-top:var(--cds-gap-lg)">Parts de marché mobile par opérateur (%)</h2>
+  <div class="chart" data-draw="parts" data-source="parts_mobile"></div>
+  <ul class="facts" style="margin-top:var(--cds-gap-md)" data-draw="artp-facts" data-source="artp"></ul>
+  <p class="note">Parts de marché en nombre de lignes, fin 2025, d'après le rapport trimestriel de l'ARTP repris par la presse. L'ARTP ne publie pas ces chiffres par région ; le taux d'abonnement des foyers vient de l'enquête TIC de l'ANSD.</p>
+</section>
+
+<details id="notes">
+  <summary>Sources et définitions</summary>
+  <p class="note" data-read lang="fr">Unité économique : tout établissement exerçant une activité marchande, formel ou informel, recensé par l'ANSD lors du Recensement général des entreprises de 2016. Nouvelle immatriculation NINEA : attribution d'un numéro d'identification national à une entreprise ou une association, publiée chaque trimestre et chaque année par l'ANSD. L'ADEPME est l'Agence de développement et d'encadrement des PME. Le deuxième recensement général des entreprises est en préparation en 2026 et remplacera les chiffres de 2016.</p>
+</details>
+</div>
+
+<script>
+window.LM = {
+  num: (v) => +String(v).replace(',', '.'),
+  fr: (v, d) => (d ? d3.format(',.' + d + 'f') : d3.format(',.0f'))(v).replace(/,/g, '\u202f').replace('.', ','),
+  ok: (...ids) => ids.every((i) => dash.data(i).status === 'ok')
+};
+
+dash.calc('regions_calc', {
+  title: 'Parts 2016 et estimation NINEA 2025 par région',
+  description: 'Part de chaque région dans les unités du RGE 2016, et part NINEA 2025 appliquée au total national 2025.',
+  inputs: ['regions', 'kpi'],
+  fn: (regions, kpi) => {
+    const n = (v) => +String(v).replace(',', '.');
+    const total = regions.reduce((s, r) => s + n(r.ue_rge2016), 0);
+    const k = kpi.find((r) => r.id === 'ninea_2025');
+    const n25 = k ? n(k.valeur) : 0;
+    return regions.map((r) => ({
+      region: r.region,
+      part_rge2016: Math.round((n(r.ue_rge2016) / total) * 1000) / 10,
+      ninea_2025_estime: Math.round((n(r.part_ninea_2025) / 100) * n25)
+    }));
+  }
+});
+
+dash.onData(() => {
+  document.querySelectorAll('.dash-skeleton').forEach((el) => el.classList.remove('dash-skeleton'));
+});
+</script>
+
+<script>
+dash.draw('leader', (el) => { const d = dash.data('regions'); el.textContent = d.status === 'ok' && d.data[0] ? d.data[0].region : '—'; });
+dash.draw('leader-ninea', (el) => { const d = dash.data('regions'); el.textContent = d.status === 'ok' && d.data[0] ? LM.fr(LM.num(d.data[0].part_ninea_2025), 1) : '—'; });
+dash.draw('leader-rge', (el) => { const d = dash.data('regions_calc'); el.textContent = d.status === 'ok' && d.data && d.data[0] ? LM.fr(d.data[0].part_rge2016, 1) : '—'; });
+
+dash.draw('kpi', (el) => {
+  const d = dash.data('kpi');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const r = d.data.find((x) => x.id === el.getAttribute('data-k'));
+  el.textContent = r ? LM.fr(LM.num(r.valeur)) : '—';
+});
+
+dash.draw('facts', (ul) => {
+  const d = dash.data('kpi');
+  ul.replaceChildren();
+  if (d.status === 'error') { const li = document.createElement('li'); li.className = 'err'; li.textContent = 'Les chiffres DER/FJ et ADEPME n\u2019ont pas pu être chargés.'; ul.append(li); return; }
+  if (d.status !== 'ok') return;
+  d.data.filter((r) => r.organisme !== 'ANSD').forEach((r) => {
+    const i = d.data.indexOf(r);
+    const li = document.createElement('li');
+    const left = document.createElement('span');
+    left.textContent = r.organisme + ' · ' + r.indicateur;
+    const s = document.createElement('span'); s.className = 's'; s.textContent = r.periode; left.append(s);
+    const v = document.createElement('span'); v.className = 'v';
+    v.setAttribute('data-source', 'kpi'); v.setAttribute('data-field', 'valeur'); v.setAttribute('data-row', String(i));
+    v.textContent = LM.fr(LM.num(r.valeur)) + ' ' + r.unite;
+    li.append(left, v); ul.append(li);
+  });
+});
+
+dash.draw('rows', (tb) => {
+  tb.replaceChildren();
+  if (!LM.ok('regions', 'regions_calc')) return;
+  LMsort(LMregions(LMval('indic', 'ninea'))).forEach(({ r, cc }) => {
+    const tr = document.createElement('tr');
+    [r.region, LM.fr(LM.num(r.ue_rge2016)), LM.fr(cc.part_rge2016, 1), LM.fr(LM.num(r.part_ninea_2025), 1), LM.fr(cc.ninea_2025_estime)].forEach((t) => {
+      const td = document.createElement('td'); td.textContent = t; tr.append(td);
+    });
+    tb.append(tr);
+  });
+});
+</script>
+
+<script>
+window.LMF = { off: new Set() };
+window.LMval = (id, def) => { const e = document.getElementById(id); return e ? e.value : def; };
+window.LMsort = (rows) => {
+  const t = LMval('tri', 'desc');
+  const r = rows.slice();
+  if (t === 'alpha') r.sort((a, b) => a.k.localeCompare(b.k, 'fr'));
+  else r.sort((a, b) => (t === 'asc' ? a.v - b.v : b.v - a.v));
+  return r;
+};
+window.LMregions = (mode) => {
+  const c = dash.data('regions_calc').data || [];
+  return dash.data('regions').data.filter((r) => !LMF.off.has(r.region)).map((r) => {
+    const cc = c.find((x) => x.region === r.region) || {};
+    return { k: r.region, r, cc, v: mode === 'rge' ? LM.num(r.ue_rge2016) : cc.ninea_2025_estime || 0 };
+  });
+};
+window.LMredraw = () => ['region-checks', 'map', 'bars', 'rows', 'secteurs', 'formes', 'parts'].forEach((n) => dash.draw(n));
+
+window.LMbars = function (el, rows, color, fmt) {
+  el.replaceChildren();
+  const W = el.clientWidth || 320;
+  const col = LMval('couleur', '') || color;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img');
+  if (!rows.length) { svg.attr('height', 40).append('text').attr('y', 24).style('font-size', '12px').style('fill', 'var(--cds-text-secondary)').text('Aucune donnée avec ces filtres.'); return svg; }
+  const meas = (arr) => { const t = svg.append('g').selectAll('text').data(arr).join('text').style('font-size', '12px').text((d) => d); let m = 0; t.each(function () { m = Math.max(m, this.getComputedTextLength()); }); t.remove(); return m; };
+  const lw = meas(rows.map((d) => d.k)), vw = meas(rows.map((d) => fmt(d.v)));
+  const max = d3.max(rows, (d) => d.v) || 1;
+  if (LMval('orient', 'h') === 'v') {
+    const bottom = Math.min(lw * 0.71 + 12, 160), top = 18, ph = 200, H = top + ph + bottom;
+    svg.attr('height', H);
+    const x = d3.scaleBand().domain(rows.map((d) => d.k)).range([4, W - 4]).padding(0.25);
+    const y = d3.scaleLinear().domain([0, max]).range([top + ph, top]);
+    const g = svg.selectAll('g.c').data(rows).join('g').attr('class', 'c');
+    g.append('rect').attr('x', (d) => x(d.k)).attr('width', x.bandwidth()).attr('y', (d) => y(d.v)).attr('height', (d) => top + ph - y(d.v)).attr('rx', 2).style('fill', col);
+    g.append('text').attr('x', (d) => x(d.k) + x.bandwidth() / 2).attr('y', (d) => y(d.v) - 4).attr('text-anchor', 'middle').style('font-size', rows.length > 10 ? '9px' : '11px').style('fill', 'var(--cds-text-secondary)').text((d) => (x.bandwidth() < 22 ? '' : fmt(d.v)));
+    g.append('text').attr('transform', (d) => `translate(${x(d.k) + x.bandwidth() / 2},${top + ph + 10}) rotate(-45)`).attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--color-fg)').text((d) => d.k);
+    return svg;
+  }
+  const stacked = W - (lw + 10) - vw - 12 < 80;
+  const left = stacked ? 0 : lw + 10, rh = stacked ? 36 : 22, by = stacked ? 18 : 4, H = rows.length * rh + 4;
+  svg.attr('height', H);
+  const x = d3.scaleLinear().domain([0, max]).range([0, Math.max(10, W - left - vw - 12)]);
+  const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r').attr('transform', (d, i) => `translate(0,${i * rh})`);
+  g.append('text').attr('x', stacked ? 0 : left - 8).attr('y', stacked ? 13 : 15).attr('text-anchor', stacked ? 'start' : 'end').style('font-size', '12px').style('fill', 'var(--color-fg)').text((d) => d.k);
+  g.append('rect').attr('x', left).attr('y', by).attr('height', 14).attr('rx', 2).attr('width', (d) => x(d.v)).style('fill', col);
+  g.append('text').attr('x', (d) => left + x(d.v) + 6).attr('y', by + 11).style('font-size', '12px').style('fill', 'var(--cds-text-secondary)').text((d) => fmt(d.v));
+  return svg;
+};
+
+dash.draw('region-checks', (box) => {
+  box.replaceChildren();
+  const d = dash.data('regions');
+  if (d.status !== 'ok') return;
+  d.data.forEach((r) => {
+    const lab = document.createElement('label');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !LMF.off.has(r.region);
+    cb.onchange = () => { if (cb.checked) LMF.off.delete(r.region); else LMF.off.add(r.region); ['map', 'bars', 'rows'].forEach((n) => dash.draw(n)); };
+    lab.append(cb, document.createTextNode(r.region)); box.append(lab);
+  });
+});
+
+dash.draw('bars', (el) => {
+  if (!LM.ok('regions', 'regions_calc')) { el.textContent = dash.data('regions').status === 'error' ? 'Le classement n\u2019a pas pu être chargé.' : '—'; return; }
+  const mode = LMval('indic', 'ninea');
+  const rows = LMsort(LMregions(mode)).slice(0, +LMval('topn', '14'));
+  LMbars(el, rows, 'var(--lm-accent)', (v) => LM.fr(v)).attr('aria-label', 'Classement des régions selon l\u2019indicateur et les filtres choisis');
+});
+
+dash.draw('secteurs', (el) => {
+  const d = dash.data('secteurs');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Les secteurs n\u2019ont pas pu être chargés.' : '—'; return; }
+  LMbars(el, LMsort(d.data.map((r) => ({ k: r.secteur, v: LM.num(r.part_ninea_2025) })).filter((x) => x.v >= +LMval('seuil', '0'))), 'var(--lm-green)', (v) => LM.fr(v, 1) + ' %').attr('aria-label', 'Part de chaque secteur dans les nouvelles immatriculations 2025');
+});
+
+dash.draw('formes', (el) => {
+  const d = dash.data('formes');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Les formes juridiques n\u2019ont pas pu être chargées.' : '—'; return; }
+  LMbars(el, LMsort(d.data.map((r) => ({ k: r.forme, v: LM.num(r.part_ninea_2025) })).filter((x) => x.v >= +LMval('seuil', '0'))), 'var(--lm-yellow)', (v) => LM.fr(v, 1) + ' %').attr('aria-label', 'Part de chaque forme juridique dans les nouvelles immatriculations 2025');
+});
+
+dash.draw('artp', (el) => {
+  const d = dash.data('artp');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const r = d.data.find((x) => x.id === el.getAttribute('data-k'));
+  if (!r) { el.textContent = '—'; return; }
+  const v = LM.num(r.valeur);
+  el.textContent = r.unite === '%' ? LM.fr(v, 1) : v >= 1e6 ? LM.fr(v / 1e6, 2) + ' M' : LM.fr(v);
+});
+dash.draw('artp-facts', (ul) => {
+  ul.replaceChildren();
+  const d = dash.data('artp');
+  if (d.status === 'error') { const li = document.createElement('li'); li.className = 'err'; li.textContent = 'Les chiffres ARTP n\u2019ont pas pu être chargés.'; ul.append(li); return; }
+  if (d.status !== 'ok') return;
+  ['mobile_var_t4', 'prepaye', 'voix'].forEach((id) => {
+    const i = d.data.findIndex((x) => x.id === id); if (i < 0) return;
+    const r = d.data[i];
+    const li = document.createElement('li');
+    const left = document.createElement('span'); left.textContent = r.source + ' · ' + r.indicateur;
+    const s2 = document.createElement('span'); s2.className = 's'; s2.textContent = r.periode; left.append(s2);
+    const v = document.createElement('span'); v.className = 'v';
+    v.setAttribute('data-source', 'artp'); v.setAttribute('data-field', 'valeur'); v.setAttribute('data-row', String(i));
+    v.textContent = LM.fr(LM.num(r.valeur), r.unite === '%' || r.unite.startsWith('milliards') ? 2 : 0) + ' ' + r.unite;
+    li.append(left, v); ul.append(li);
+  });
+});
+dash.draw('parts', (el) => {
+  const d = dash.data('parts_mobile');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Les parts de marché n\u2019ont pas pu être chargées.' : '—'; return; }
+  LMbars(el, LMsort(d.data.map((r) => ({ k: r.operateur, v: LM.num(r.part_marche) }))), 'var(--lm-navy)', (v) => LM.fr(v, 2) + ' %').attr('aria-label', 'Parts de marché mobile par opérateur, fin 2025');
+});
+
+dash.draw('map', (el) => {
+  if (!LM.ok('regions', 'regions_calc', 'fond_carte')) { el.textContent = dash.data('regions').status === 'error' ? 'La carte n\u2019a pas pu être chargée.' : '—'; return; }
+  el.replaceChildren();
+  const sel = document.getElementById('indic');
+  const mode = sel ? sel.value : 'ninea';
+  const geo = dash.data('fond_carte').data;
+  const c = dash.data('regions_calc').data;
+  const pts = dash.data('regions').data.filter((r) => !LMF.off.has(r.region)).map((r) => {
+    const cc = c.find((x) => x.region === r.region) || {};
+    return { r, v: mode === 'rge' ? LM.num(r.ue_rge2016) : cc.ninea_2025_estime || 0, p: mode === 'rge' ? cc.part_rge2016 : LM.num(r.part_ninea_2025) };
+  });
+  const W = el.clientWidth || 360, H = Math.max(280, Math.round(W * 0.62));
+  const proj = d3.geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], geo);
+  const path = d3.geoPath(proj);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Carte du Sénégal avec un cercle par région, proportionnel à l\u2019indicateur choisi');
+  svg.selectAll('path').data(geo.features).join('path').attr('d', path)
+    .style('fill', (f) => f.properties.name === 'Senegal' ? 'var(--color-bg)' : 'none')
+    .style('stroke', 'var(--cds-chart-axis)').style('stroke-width', 1)
+    .style('stroke-dasharray', (f) => f.properties.name === 'Senegal' ? null : '3 3');
+  const rmax = Math.max(18, W / 14);
+  const rs = d3.scaleSqrt().domain([0, d3.max(pts, (d) => d.v) || 1]).range([0, rmax]);
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+  const g = svg.selectAll('g.b').data(pts.sort((a, b) => b.v - a.v)).join('g').attr('class', 'b')
+    .attr('transform', (d) => { const [x, y] = proj([LM.num(d.r.lon), LM.num(d.r.lat)]); return `translate(${x},${y})`; });
+  g.append('circle').attr('r', (d) => Math.max(3, rs(d.v)))
+    .style('fill', 'var(--lm-accent)').style('fill-opacity', 0.55).style('stroke', 'var(--lm-navy)').style('stroke-width', 1)
+    .on('pointerenter pointermove', function (ev, d) {
+      tip.textContent = d.r.region + ' : ' + LM.fr(d.v) + ' (' + LM.fr(d.p, 1) + ' %)';
+      tip.hidden = false;
+      const b = el.getBoundingClientRect();
+      let x = ev.clientX - b.left + 12; const y = ev.clientY - b.top + 12;
+      if (x + tip.offsetWidth > W) x = Math.max(0, W - tip.offsetWidth - 4);
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      d3.select(this).style('fill', 'var(--lm-yellow)');
+    })
+    .on('pointerleave', function () { tip.hidden = true; d3.select(this).style('fill', 'var(--lm-accent)'); });
+  const placed = [];
+  g.append('text').attr('y', (d) => -Math.max(3, rs(d.v)) - 3).attr('text-anchor', 'middle')
+    .style('font-size', '11px').style('fill', 'var(--color-fg)').style('pointer-events', 'none')
+    .text((d) => d.r.region)
+    .each(function (d) {
+      const [px, py] = proj([LM.num(d.r.lon), LM.num(d.r.lat)]);
+      const w = this.getComputedTextLength() + 4, y = py - Math.max(3, rs(d.v)) - 3;
+      const box = { x0: px - w / 2, x1: px + w / 2, y0: y - 11, y1: y + 2 };
+      const hit = box.x0 < 0 || box.x1 > W || box.y0 < 0 || placed.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0);
+      if (hit) d3.select(this).remove(); else placed.push(box);
+    });
+});
+
+document.querySelectorAll('#indic, .lmc').forEach((s) => s.addEventListener('change', () => LMredraw()));
+document.querySelectorAll('.lmb').forEach((b) => b.addEventListener('click', () => {
+  const d = dash.data('regions');
+  if (d.status !== 'ok') return;
+  const act = b.getAttribute('data-act');
+  LMF.off = new Set(act === 'none' ? d.data.map((r) => r.region) : act === 'nodakar' ? ['Dakar'] : []);
+  LMredraw();
+}));
+</script>

@@ -1,0 +1,12 @@
+id,indicateur,valeur,unite,periode,organisme
+rge_2016,Unités économiques recensées,407882,unités,RGE 2016,ANSD
+informel_2016,Part du secteur informel,97.0,%,RGE 2016,ANSD
+ninea_2025,Nouvelles immatriculations NINEA,94985,immatriculations,Année 2025,ANSD
+ninea_t3_2026,Nouvelles immatriculations NINEA,23804,immatriculations,3e trimestre 2026,ANSD
+der_montant,Financements accordés,98,milliards FCFA,Deux ans (déclaré en juillet 2026),DER/FJ
+der_benef,Femmes et jeunes financés,54494,bénéficiaires,Deux ans (déclaré en juillet 2026),DER/FJ
+der_prets,Prêts accordés,107000,prêts,Deux ans (déclaré en juillet 2026),DER/FJ
+der_thies,Financements cumulés région de Thiès,21,milliards FCFA,Cumul à octobre 2024,DER/FJ
+der_kaolack,Financements cumulés région de Kaolack,9,milliards FCFA,Cumul à octobre 2024,DER/FJ
+adepme_budget,Enveloppe du plan stratégique,52,milliards FCFA,2025-2029,ADEPME
+adepme_objectif,Entreprises à formaliser,100000,entreprises,Objectif 2030,ADEPME

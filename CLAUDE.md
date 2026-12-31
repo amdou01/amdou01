@@ -10,8 +10,8 @@
 
 ## Règle de synchronisation
 Toute modification de l'artefact passe par les sources ci-dessus, jamais par l'artefact seul :
-modifier les sources → `npm test` → commit + push sur la branche par défaut → régénérer l'artefact avec
-le script et le republier à la même URL. Le téléphone reçoit alors la mise à jour à sa prochaine ouverture.
+modifier les sources → `npm test` → PR fusionnée dans la branche par défaut → régénérer l'artefact avec
+le script et le republier à la même URL. Le téléphone reçoit la mise à jour à la première ouverture après la fusion.
 
 ## Données personnelles
 Le dépôt est public : n'y commitez jamais de données financières réelles (exports, sauvegardes JSON).
